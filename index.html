@@ -5,25 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Doğum Günün Kutlu Olsun ✨</title>
   <style>
-   :root{
-  --bg1:#f7fafc;
-  --bg2:#eef2ff;
-  --card:#ffffff;
-  --text:#0b1220;
-  --muted:#4b5563;
-  --accent:#2563eb;
-  --accent2:#7c3aed;
-  --good:#059669;
-  --bad:#e11d48;
-  --warn:#d97706;
+ :root{
+  --bg1:#fbf4e9;      /* Creme */
+  --bg2:#efe2cf;      /* Beige */
+  --card:#fffaf1;     /* sehr helles Creme */
+  --text:#2b2018;     /* dunkles Braun */
+  --muted:#6b5647;    /* warmes Taupe */
+  --accent:#b07a4a;   /* Karamell */
+  --accent2:#7a4e2f;  /* Schoko */
+  --good:#2f7d4a;
+  --bad:#b54747;
+  --warn:#b9832a;
 }
     *{box-sizing:border-box}
     body{
       margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
       color:var(--text);
-      background: radial-gradient(1200px 700px at 20% 10%, #1a2b4a 0%, transparent 60%),
-                  radial-gradient(900px 600px at 80% 20%, #2a1f4a 0%, transparent 60%),
-                  linear-gradient(160deg, var(--bg1), var(--bg2));
+      background:
+  radial-gradient(1100px 650px at 20% 10%, rgba(176,122,74,.22) 0%, transparent 60%),
+  radial-gradient(900px 600px at 80% 20%, rgba(122,78,47,.18) 0%, transparent 60%),
+  linear-gradient(160deg, var(--bg1), var(--bg2));
       min-height:100vh;
       display:flex;
       align-items:center;
@@ -214,16 +215,34 @@
           Not: Alles ist liebevoll gemeint. Falls du bei etwas kurz hängen bleibst: nefes al, gül, devam et 😊
         </p>
 
-        <div class="levels" id="levels"></div>
+       <div class="qbox" id="singleQuiz">
+  <p class="qtitle" id="qProgress">Frage 1/5</p>
+  <p style="margin:6px 0 0; font-weight:800; font-size:16px;" id="qTitle"></p>
+  <p class="hint" id="qSubtitle" style="margin-top:6px;"></p>
 
-        <div class="final" id="finalBox">
-          <h2>💌 Finale</h2>
-          <p id="finalText">
-            <!-- Wird per JS eingesetzt -->
-          </p>
-          <p class="small">— <span id="yourName">[Dein Name]</span></p>
-        </div>
-      </div>
+  <div style="height:10px"></div>
+
+  <p class="qtitle" style="margin-bottom:6px;">Soru / Frage</p>
+  <p class="hint" id="qQuestion" style="white-space:pre-line;"></p>
+
+  <div class="inputrow">
+    <input id="answerSingle" type="text" placeholder="Cevabını buraya yaz..." autocomplete="off"/>
+    <button class="primary" id="btnCheck">Kontrol ✅</button>
+    <button class="close" id="btnHint">Hint 💡</button>
+  </div>
+
+  <div class="msg ok" id="msgOk2">Doğru! 🎉</div>
+  <div class="msg bad" id="msgBad2">Hmm… olmadı. Bir daha dene 😄</div>
+  <div class="msg warn" id="msgWarn2">Hint gösterildi 😅</div>
+
+  <p class="footerNote" id="hintText" style="display:none; margin-top:10px;"></p>
+</div>
+
+<div class="final" id="finalBox">
+  <h2>💌 Finale</h2>
+  <p id="finalText"></p>
+  <p class="small">— <span id="yourName">[Dein Name]</span></p>
+</div>
 
       <div class="card">
         <h2>🧡 Personalisieren (kurz)</h2>
@@ -253,17 +272,6 @@
     </div>
   </div>
 
-  <!-- MODAL -->
-  <div class="modal" id="modal">
-    <div class="panel">
-      <div class="panelhead">
-        <div>
-          <h3 id="mTitle">Level</h3>
-          <p class="subtitle" id="mSubtitle" style="margin:6px 0 0;"></p>
-        </div>
-        <button class="close" onclick="closeModal()">Kapat ✕</button>
-      </div>
-
       <div class="qbox">
         <p class="qtitle" id="mQuestion">Soru</p>
         <p class="hint" id="mHint"></p>
@@ -283,222 +291,159 @@
     </div>
   </div>
 
-  <script>
-    // =========================
-    // 1) PERSONALISIERE HIER
-    // =========================
+ <script>
+  // =========================
+  // 1) PERSONALISIERE HIER
+  // =========================
 
-    const FRIEND_NAME = "Zehra";     // <<< Name deiner Freundin
-    const YOUR_NAME   = "Ayşe";      // <<< Dein Name
+  const FRIEND_NAME = "Zehra";     // <<< Name deiner Freundin
+  const YOUR_NAME   = "Ayşe";      // <<< Dein Name
 
-    // Finale Nachricht (gemischt Deutsch/Türkçe)
-    const FINAL_MESSAGE = `
-      Canım arkadaşım ${FRIEND_NAME},<br/><br/>
-      bugün senin günün — und ich wollte dir etwas schenken, das <b>uns</b> erzählt:
-      unsere Freundschaft, unsere Schritte, unsere gemeinsamen Momente… und auch unsere gemeinsame Reise mit Risale-i Nur.<br/><br/>
-      İyi ki varsın. Seninle konuşmak, gülmek, düşünmek… bazen de susup sadece “anlamak” çok kıymetli.<br/>
-      Rabbim bu yeni yaşını <b>hayır</b> ile, <b>bereket</b> ile, <b>ihlas</b> ile doldursun. Kalbine ferahlık, yoluna nur versin.<br/><br/>
-      Nice güzel yaşlara 💜<br/>
-      <span class="small">(Not: Bu sayfanın her satırı: “uhuvvet” vibes 😄)</span>
-    `;
+  const FINAL_MESSAGE = `
+    Canım arkadaşım ${FRIEND_NAME},<br/><br/>
+    bugün senin günün — und ich wollte dir etwas schenken, das <b>uns</b> erzählt:
+    unsere Freundschaft, unsere Schritte, unsere gemeinsamen Momente… und auch unsere gemeinsame Reise mit Risale-i Nur.<br/><br/>
+    İyi ki varsın. Seninle konuşmak, gülmek, düşünmek… bazen de susup sadece “anlamak” çok kıymetli.<br/>
+    Rabbim bu yeni yaşını <b>hayır</b> ile, <b>bereket</b> ile, <b>ihlas</b> ile doldursun. Kalbine ferahlık, yoluna nur versin.<br/><br/>
+    Nice güzel yaşlara 💜
+  `;
 
-    // Rätsel: du kannst Frage + Hint + Lösung(en) anpassen.
-    // Lösungen sind "case-insensitive" (Groß/Klein egal).
-    // Du kannst mehrere Lösungen erlauben: answers: ["...", "..."]
-    const PUZZLES = [
-      {
-        level: 1,
-        title: "Level 1 — Bizim İlk Sözümüz",
-        subtitle: "Freundschaft + Insider",
-        question: "Soru: Bizim sık kullandığımız o kısa cümle neydi? (Euer Insider-Satz)",
-        hint: "İpucu: Genelde bir şeye şaşırınca/komik olunca söylüyoruz 😄 (z.B. 'Yaa…' gibi)",
-        answers: ["yaaa", "yaa", "ya", "hadi ya"] // <<< HIER eure echten Varianten einsetzen
-      },
-      {
-        level: 2,
-        title: "Level 2 — Ort / Mekân",
-        subtitle: "Unsere gemeinsame Erinnerung",
-        question: "Soru: İlk uzun sohbetimizi yaptığımız yer neresiydi? (ein Wort reicht)",
-        hint: "İpucu: Burası sizin için 'başlangıç' gibi… (cafe, park, ev, kütüphane vs.)",
-        answers: ["park", "kafe", "cafe"] // <<< ersetzen
-      },
-      {
-        level: 3,
-        title: "Level 3 — Risale-i Nur Teması",
-        subtitle: "Kalbe dokunan bir kavram",
-        question: "Soru: Risale-i Nur’da çok geçen ve 'samimiyet' / 'sırf Allah rızası' anlamına gelen kavram nedir?",
-        hint: "İpucu: İ______ (6 harf) — çoğu zaman “amelin ruhu” gibi düşünülür.",
-        answers: ["ihlas", "ihlâs"]
-      },
-      {
-        level: 4,
-        title: "Level 4 — Küçük Şifre / Mini Code",
-        subtitle: "Gemeinsam yürüdüğümüz yol",
-        question: "Soru: Aşağıdaki kelimelerden hangisi 'kardeşlik/uhuvvet' temasına en yakın? (tek kelime)\n\nA) Rekabet  B) Uhuvvet  C) İnat",
-        hint: "İpucu: Risale’de 'mü’min mü’mine...' diye kalbe yerleşen çizgi 😌",
-        answers: ["uhuvvet", "b"]
-      },
-      {
-        level: 5,
-        title: "Level 5 — Son Kapı",
-        subtitle: "Finale giden son adım",
-        question: "Soru: Bizim bu yolculukta sıkça hatırladığımız duygu: 'şükür' mü 'şikayet' mi? (tek kelime yaz)",
-        hint: "İpucu: Kalbi genişleten, yüzü aydınlatan…",
-        answers: ["şükür", "sukur", "sükür", "sukur"]
-      }
-    ];
+  const PUZZLES = [
+    {
+      title: "Bizim İlk Sözümüz",
+      subtitle: "Freundschaft + Insider",
+      question: "Soru: Bizim sık kullandığımız o kısa cümle neydi?",
+      hint: "İpucu: Genelde bir şeye şaşırınca/komik olunca söylüyoruz 😄",
+      answers: ["yaaa", "yaa", "hadi ya"]
+    },
+    {
+      title: "Ort / Mekân",
+      subtitle: "Unsere gemeinsame Erinnerung",
+      question: "Soru: İlk uzun sohbetimizi yaptığımız yer neresiydi? (ein Wort reicht)",
+      hint: "İpucu: Burası sizin için 'başlangıç' gibi…",
+      answers: ["park", "kafe", "cafe"]
+    },
+    {
+      title: "Risale-i Nur Teması",
+      subtitle: "Kalbe dokunan bir kavram",
+      question: "Soru: Risale-i Nur’da 'samimiyet' / 'sırf Allah rızası' anlamına gelen kavram nedir?",
+      hint: "İpucu: İ______ (6 harf)",
+      answers: ["ihlas", "ihlâs"]
+    },
+    {
+      title: "Mini Seçim",
+      subtitle: "Uhuvvet çizgisi",
+      question: "Soru: Hangisi 'kardeşlik/uhuvvet' temasına en yakın?\n\nA) Rekabet  B) Uhuvvet  C) İnat\n\n(tek kelime yaz: A/B/Uhuvvet)",
+      hint: "İpucu: Kalbi birleştiren yol…",
+      answers: ["b", "uhuvvet"]
+    },
+    {
+      title: "Son Kapı",
+      subtitle: "Finale giden son adım",
+      question: "Soru: Bu yolculukta hatırladığımız duygu: 'şükür' mü 'şikayet' mi?\n\n(tek kelime)",
+      hint: "İpucu: Kalbi genişleten…",
+      answers: ["sukur", "şükür", "sükür"]
+    }
+  ];
 
-    // =========================
-    // 2) APP LOGIC (dokunma istersen)
-    // =========================
-    document.getElementById("friendName").textContent = FRIEND_NAME;
-    document.getElementById("yourName").textContent = YOUR_NAME;
+  // =========================
+  // 2) LOGIC
+  // =========================
+  document.getElementById("friendName").textContent = FRIEND_NAME;
+  document.getElementById("yourName").textContent = YOUR_NAME;
 
-    const levelsEl = document.getElementById("levels");
-    const modal = document.getElementById("modal");
+  const qProgress = document.getElementById("qProgress");
+  const qTitle    = document.getElementById("qTitle");
+  const qSubtitle = document.getElementById("qSubtitle");
+  const qQuestion = document.getElementById("qQuestion");
 
-    const mTitle = document.getElementById("mTitle");
-    const mSubtitle = document.getElementById("mSubtitle");
-    const mQuestion = document.getElementById("mQuestion");
-    const mHint = document.getElementById("mHint");
-    const mFooter = document.getElementById("mFooter");
+  const input = document.getElementById("answerSingle");
+  const btnCheck = document.getElementById("btnCheck");
+  const btnHint  = document.getElementById("btnHint");
 
-    const input = document.getElementById("answer");
-    const msgOk = document.getElementById("msgOk");
-    const msgBad = document.getElementById("msgBad");
-    const msgWarn = document.getElementById("msgWarn");
+  const msgOk  = document.getElementById("msgOk2");
+  const msgBad = document.getElementById("msgBad2");
+  const msgWarn= document.getElementById("msgWarn2");
 
-    const finalBox = document.getElementById("finalBox");
-    const finalText = document.getElementById("finalText");
+  const hintText = document.getElementById("hintText");
 
-    let currentLevel = 1;
-    let openedLevel = 1;
-    let hintUsedForLevel = new Set();
+  const finalBox = document.getElementById("finalBox");
+  const finalText = document.getElementById("finalText");
 
-    function norm(s){
-      return (s || "")
-        .trim()
-        .toLowerCase()
-        .replaceAll("ı","i")
-        .replaceAll("İ","i")
-        .replaceAll("â","a")
-        .replaceAll("ş","s")
-        .replaceAll("ğ","g")
-        .replaceAll("ü","u")
-        .replaceAll("ö","o")
-        .replaceAll("ç","c");
+  let idx = 0;
+
+  function norm(s){
+    return (s || "")
+      .trim()
+      .toLowerCase()
+      .replaceAll("ı","i")
+      .replaceAll("İ","i")
+      .replaceAll("â","a")
+      .replaceAll("ş","s")
+      .replaceAll("ğ","g")
+      .replaceAll("ü","u")
+      .replaceAll("ö","o")
+      .replaceAll("ç","c");
+  }
+
+  function hideMsgs(){
+    msgOk.style.display = "none";
+    msgBad.style.display = "none";
+    msgWarn.style.display = "none";
+  }
+
+  function render(){
+    hideMsgs();
+    hintText.style.display = "none";
+    hintText.textContent = "";
+
+    if(idx >= PUZZLES.length){
+      document.getElementById("singleQuiz").style.display = "none";
+      finalBox.style.display = "block";
+      finalText.innerHTML = FINAL_MESSAGE;
+      return;
     }
 
-    function renderLevels(){
-      levelsEl.innerHTML = "";
-      PUZZLES.forEach(p => {
-        const isUnlocked = p.level <= currentLevel;
-        const isDone = p.level < currentLevel;
+    const p = PUZZLES[idx];
+    qProgress.textContent = `Frage ${idx+1}/${PUZZLES.length}`;
+    qTitle.textContent = p.title;
+    qSubtitle.textContent = p.subtitle;
+    qQuestion.textContent = p.question;
 
-        const row = document.createElement("div");
-        row.className = "lvl";
+    input.value = "";
+    input.focus();
+  }
 
-        const left = document.createElement("div");
-        left.className = "left";
+  function check(){
+    const p = PUZZLES[idx];
+    const user = norm(input.value);
+    const ok = p.answers.map(a => norm(a)).includes(user);
 
-        const badge = document.createElement("div");
-        badge.className = "badge";
-        badge.textContent = p.level;
+    hideMsgs();
 
-        const info = document.createElement("div");
-        info.innerHTML = `
-          <div style="font-weight:800">${p.title} ${isDone ? "✅" : ""}</div>
-          <div style="color:var(--muted); font-size:12px; margin-top:2px">${p.subtitle}</div>
-        `;
-
-        const btn = document.createElement("button");
-        btn.textContent = isUnlocked ? (isDone ? "Tekrar 🔁" : "Aç / Open") : "Kilitli 🔒";
-        btn.disabled = !isUnlocked;
-        btn.onclick = () => openLevel(p.level);
-
-        left.appendChild(badge);
-        left.appendChild(info);
-        row.appendChild(left);
-        row.appendChild(btn);
-
-        levelsEl.appendChild(row);
-      });
-
-      if(currentLevel > PUZZLES.length){
-        finalBox.style.display = "block";
-        finalText.innerHTML = FINAL_MESSAGE;
-      }
+    if(ok){
+      msgOk.style.display = "block";
+      idx++;
+      setTimeout(render, 650);
+    } else {
+      msgBad.style.display = "block";
     }
+  }
 
-    function openLevel(level){
-      openedLevel = level;
-      const p = PUZZLES.find(x => x.level === level);
+  function showHint(){
+    const p = PUZZLES[idx];
+    msgWarn.style.display = "block";
+    hintText.style.display = "block";
+    hintText.textContent = p.hint;
+  }
 
-      mTitle.textContent = p.title;
-      mSubtitle.textContent = p.subtitle;
-      mQuestion.textContent = p.question;
-      mHint.textContent = "Hint: (erst klicken, wenn nötig)";
+  btnCheck.addEventListener("click", check);
+  btnHint.addEventListener("click", showHint);
+  input.addEventListener("keydown", (e) => { if(e.key === "Enter") check(); });
 
-      mFooter.textContent = "Küçük not: Schreib einfach. Groß/Klein ist egal. Türkçe karakterler sind auch okay.";
-
-      input.value = "";
-      msgOk.style.display = "none";
-      msgBad.style.display = "none";
-      msgWarn.style.display = "none";
-
-      modal.classList.add("show");
-      setTimeout(() => input.focus(), 60);
-    }
-
-    function closeModal(){
-      modal.classList.remove("show");
-    }
-
-    function useHint(){
-      const p = PUZZLES.find(x => x.level === openedLevel);
-      mHint.textContent = p.hint;
-      hintUsedForLevel.add(openedLevel);
-      msgWarn.textContent = "Hint gösterildi 😅 (Kein Problem, ich verzeihe dir)";
-      msgWarn.className = "msg warn";
-      msgWarn.style.display = "block";
-    }
-
-    function checkAnswer(){
-      const p = PUZZLES.find(x => x.level === openedLevel);
-      const user = norm(input.value);
-      const ok = p.answers.map(a => norm(a)).includes(user);
-
-      msgOk.style.display = "none";
-      msgBad.style.display = "none";
-
-      if(ok){
-        msgOk.style.display = "block";
-
-        // unlock next if this is current level
-        if(openedLevel === currentLevel){
-          currentLevel++;
-          renderLevels();
-        }
-
-        // tiny delay then close
-        setTimeout(() => closeModal(), 650);
-      } else {
-        msgBad.style.display = "block";
-      }
-    }
-
-    // allow Enter submit
-    input.addEventListener("keydown", (e) => {
-      if(e.key === "Enter") checkAnswer();
-    });
-
-    // click outside to close
-    modal.addEventListener("click", (e) => {
-      if(e.target === modal) closeModal();
-    });
-
-    // init
-    renderLevels();
-  </script>
+  // init
+  finalBox.style.display = "none";
+  render();
+</script>
 </body>
 </html>
